@@ -3,6 +3,10 @@ extends CanvasLayer
 func _ready() -> void:
     _ensure_action("game_jump", KEY_SPACE)
     _ensure_action("game_interact", KEY_E)
+    _bind_key("ui_up", KEY_W)
+    _bind_key("ui_down", KEY_S)
+    _bind_key("ui_left", KEY_A)
+    _bind_key("ui_right", KEY_D)
     _build_controls()
 
 func _ensure_action(action: String, keycode: Key) -> void:
@@ -11,6 +15,12 @@ func _ensure_action(action: String, keycode: Key) -> void:
     var event := InputEventKey.new()
     event.physical_keycode = keycode
     if not InputMap.action_has_event(action, event):
+        InputMap.action_add_event(action, event)
+
+func _bind_key(action: String, keycode: Key) -> void:
+    var event := InputEventKey.new()
+    event.physical_keycode = keycode
+    if InputMap.has_action(action) and not InputMap.action_has_event(action, event):
         InputMap.action_add_event(action, event)
 
 func _make_button(label: String, pos: Vector2, action: String, size := Vector2(76, 76)) -> void:
